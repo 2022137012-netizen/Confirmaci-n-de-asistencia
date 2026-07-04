@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmar asistencia</title>
+
+<style>
+
+@font-face{
+    font-family: 'Lovelace';
+    src: url('Lovelace.otf');
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Lovelace', serif;
+}
+
+body{
+    background:#70aff1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.contenedor{
+    background:white;
+    width:100%;
+    max-width:430px;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#70aff1;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#555;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    color:#444;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:12px;
+    font-size:15px;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#70aff1;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#5d9cdd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Confirmar asistencia</h1>
+
+<p>¡Esperamos contar con tu presencia!</p>
+
+<form id="formulario">
+
+<label>Nombre completo</label>
+<input type="text" id="nombre" required>
+
+<label>¿Asistirás?</label>
+<select id="asistencia">
+<option>Sí asistiré</option>
+<option>No podré asistir</option>
+</select>
+
+<label>Número de invitados</label>
+<input type="number" id="invitados" min="1" value="1">
+
+<label>Mensaje (opcional)</label>
+<textarea id="mensaje"></textarea>
+
+<button type="submit">
+Confirmar por WhatsApp
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("formulario").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const telefono="524428217261";
+
+const nombre=document.getElementById("nombre").value;
+const asistencia=document.getElementById("asistencia").value;
+const invitados=document.getElementById("invitados").value;
+const mensaje=document.getElementById("mensaje").value;
+
+let texto=`Hola.
+
+Mi nombre es ${nombre}.
+
+${asistencia} al evento.
+
+Número de invitados: ${invitados}
+
+Mensaje:
+${mensaje}`;
+
+let url=`https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+
+window.open(url,"_blank");
+
+});
+
+</script>
+
+</body>
+</html>
